@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Skilli Travel | Explore the World</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">
+          <img src="/Task 3/Assets/04.png" alt="Skilli Travel Logo" />
+          <span>Skilli Travel</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#" class="active">Home</a>
+          <a href="#destinations">Destinations</a>
+          <a href="#destinations">Packages</a>
+          <a href="#destinations">About</a>
+          <a href="#booking">Contact</a>
+        </nav>
+
+        <a href="#booking" class="book-button"> Book Now </a>
+      </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <h1>
+            Explore the World<br />
+            with Skilli Travel
+          </h1>
+
+          <p>
+            Discover amazing destinations, curated travel<br
+              class="desktop-break"
+            />
+            packages, and unforgettable experiences.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#destinations" class="primary-button">
+              Explore Packages
+              <span class="arrow">→</span>
+            </a>
+
+            <a href="#booking" class="secondary-button"> Contact Us </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TRAVEL SEARCH ================= -->
+
+      <section class="booking-section" id="booking">
+        <div class="booking-bar">
+          <!-- Destination -->
+
+          <div class="booking-field destination-field">
+            <div class="booking-icon">
+              <img src="/Task 3/Assets/03.png" alt="" />
+            </div>
+
+            <div class="field-content">
+              <label for="destination">Destination</label>
+
+              <input type="text" id="destination" placeholder="Where to go?" />
+            </div>
+          </div>
+
+          <!-- Travel Date -->
+
+          <div class="booking-field date-field">
+            <div class="booking-icon">
+              <img src="/Task 3/Assets/02.png" alt="" />
+            </div>
+
+            <div class="field-content">
+              <label for="travel-date">Travel Date</label>
+
+              <input type="date" id="travel-date" />
+            </div>
+          </div>
+
+          <!-- Travelers -->
+
+          <div class="booking-field travelers-field">
+            <div class="booking-icon">
+              <img src="/Task 3/Assets/01.png" alt="" />
+            </div>
+
+            <div class="field-content">
+              <label for="travelers">Travelers</label>
+
+              <select id="travelers">
+                <option value="1">1 Traveler</option>
+                <option value="2">2 Travelers</option>
+                <option value="3">3 Travelers</option>
+                <option value="4">4 Travelers</option>
+                <option value="5">5 Travelers</option>
+                <option value="6">6+ Travelers</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Search Button -->
+
+          <button
+            class="search-button"
+            type="button"
+            onclick="searchDestination()"
+          >
+            <img src="/Task 3/Assets/05.png" alt="" />
+
+            <span>Search</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= POPULAR DESTINATIONS ================= -->
+
+      <section class="destinations-section" id="destinations">
+        <div class="section-heading">
+          <span class="heading-line"></span>
+
+          <h2>Popular Destinations</h2>
+
+          <span class="heading-line"></span>
+        </div>
+
+        <div class="destination-container">
+          <!-- LONAVALA -->
+
+          <article class="destination-card">
+            <img
+              src="/Task 3/Assets/08.png"
+              alt="Green hills and waterfall in Lonavala"
+              class="destination-image"
+            />
+
+            <div class="destination-overlay">
+              <div class="destination-details">
+                <h3>Lonavala</h3>
+
+                <p>
+                  <img src="/Task 3/Assets/06.png" alt="" />
+                  Maharashtra
+                </p>
+              </div>
+
+              <span class="destination-price"> ₹4,999 </span>
+            </div>
+          </article>
+
+          <!-- GOA -->
+
+          <article class="destination-card">
+            <img
+              src="/Task 3/Assets/10.png"
+              alt="Beautiful beach in Goa"
+              class="destination-image"
+            />
+
+            <div class="destination-overlay">
+              <div class="destination-details">
+                <h3>Goa</h3>
+
+                <p>
+                  <img src="/Task 3/Assets/06.png" alt="" />
+                  India
+                </p>
+              </div>
+
+              <span class="destination-price"> ₹8,999 </span>
+            </div>
+          </article>
+
+          <!-- MANALI -->
+
+          <article class="destination-card">
+            <img
+              src="/Task 3/Assets/09.png"
+              alt="Snow-covered mountains in Manali"
+              class="destination-image"
+            />
+
+            <div class="destination-overlay">
+              <div class="destination-details">
+                <h3>Manali</h3>
+
+                <p>
+                  <img src="/Task 3/Assets/06.png" alt="" />
+                  Himachal Pradesh
+                </p>
+              </div>
+
+              <span class="destination-price"> ₹12,999 </span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+      function searchDestination() {
+        const destination = document.getElementById("destination").value.trim();
+
+        const travelDate = document.getElementById("travel-date").value;
+
+        const travelers = document.getElementById("travelers").value;
+
+        if (destination === "") {
+          alert("Please enter your destination.");
+          return;
+        }
+
+        let message =
+          "Searching travel packages for " +
+          destination +
+          " with " +
+          travelers +
+          " traveler(s).";
+
+        if (travelDate !== "") {
+          message += "\nTravel Date: " + travelDate;
+        }
+
+        alert(message);
+      }
+    </script>
+  </body>
+</html>
